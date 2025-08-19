@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TallyPrime - GST Compliance Made Easy</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #334155;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            height: 100%;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            font-size: 1.75rem;
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--primary);
+        }
+        
+        .nav-pills .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+        
+        .stat-card {
+            border-left: 4px solid var(--primary);
+            padding-left: 1.5rem;
+        }
+        
+        .testimonial-card {
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(37, 99, 235, 0.05);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(37, 99, 235, 0.25);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 0;
+                text-align: center;
+            }
+            
+            .hero-section::before,
+            .hero-section::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3 sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://placehold.co/40x40" alt="TallyPrime logo with blue background and white tally lettering" class="me-2" height="40">
+                <span class="fw-bold fs-4">TallyPrime</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link fw-medium active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                </ul>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="#cta" class="btn btn-primary">Free Trial</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container position-relative z-index-1">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h1 class="display-4 fw-bold mb-4">GST Compliance Made Easy</h1>
+                    <p class="lead mb-4 opacity-75">Stay effortlessly compliant and focus on growing your business. Keep your business aligned with the latest regulations, ensuring accurate return filing and seamless tax compliance with TallyPrime's built-in prevention, detection, and correction technology.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#cta" class="btn btn-light btn-lg px-4 py-3 fw-medium">Get Started</a>
+                        <a href="#how-it-works" class="btn btn-outline-light btn-lg px-4 py-3">Watch Demo</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhMSExMVFhUVFxcYGRcYFxgXFxkaGhoXGxcWGhsaHSggGR4lGxgXIjYhJSkrLi4uGh8zODMsOikvLisBCgoKDg0OGxAQGy8lICUyMDUtKy0xLSstMi4uLS8rLS0vLy0tLzAtLi0vLS8tLS0vLS8tLi0tLS0tMi8tLy4vLf/AABEIAKcBLQMBIgACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABQYDBAcCAQj/xABEEAACAQIEAwUEBwUGBQUAAAABAgMAEQQSITEFBkETIlFhcQcygZEUI0JSobHBYnKCktEVJDNTouFzssLw8RZDY4Oz/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAMFAQIEBgf/xAAyEQACAgEBBwEGBwADAQAAAAAAAQIDEQQFEhMhMUFRYRQiMnGRsSNCgaHB4fAzUtEG/9oADAMBAAIRAxEAPwDuNKUoBSlKAUpSgFKiePcyYXBrmxEqpfZd3b91Rqa5px32xubrhIAo/wAyXU/BFNh8SfStlFvoYydhrBicbFHrJIifvMF/M1+bOKc44/EX7TFS2P2Vbs1+SWB+NQiozsAAzsxsBYsxPgOpNSKnyY3j9OvzVgBocZhh/wDdH/WtvA8Xw83+FPFJ+46sfwNcI4Z7MuISqGZY4Qekjd7+VQbfG1Zcb7LuIR99OykI17jlX+GYD86xuR8jLO/0rhXLHtExmCk7DGCSSNTZlkBE0fmC2rDyb4GuwPjTLCmIwsgdWXMOquPzB/8AFQ3Zqi5NZ+RtD3nglaVAYPmVTpIuXzGo+W4qbhmVhdSCPEVz6fWU3rNcs/f6EtlM6/iRkpSldJEKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSsOMxSRI0kjBEQFmY6AAbmgPcsgUFmICgEkk2AA3JJ2Fcm519q+rQ4DzBxBH/wCanf8AePwB3qsc/wDPkmOYxR5kwoOi7NJbZn/RenXXaI4PxTDRxdlNEz3cuTZGAIAVBla1wAZTva5Fw3SeFeObNHIh8TiXkdpJHZ3Y3LMSzH1JrFerR/a3D9LYU/ZvdEOxGoGfe1/3i2osAK+ScYwOQKMM22t1S1+6Ljve9lB72+vTpLk1KuTXc/Z7yimDgGIlW+IdMxuLmNSLiNfA23I3OmwrmuHw+Hm4lhI4spjaSINlXKD3yxFuvdyrfrau0cc4wYmVBk0UyyM5AVY1NgouQM8jHKtzbRj0sY7G+iNkVVOfMX2ckwwsbR4dUac52QgSLmUIrC5ygg31zdN6yy81z/SsodAO3jjTCtE6yvCyhmxGfUjLdye7YCMg2OtVDieNXFSNi4eGM8Ck3IuiyBFGUSItw+Vt7XGUAd3esvNfMS4vsivdg7BlCHNCjyaKYpJA2XJZZLKSvukHRr1jdGS/c5ctwcQjdFZPpMI7rAjMpIuqPbXKw8fG4qn+xrjzxYh8BLcK+Yop+xKl86/EA6eK+dbnI/bOe0jzSrFiVRZGZzIYXS0qlnFniUqpW1tVvbWq9zF/d+Phk0/vOHfT9vs8/wA7t86wlycQdJ4/hezmNtm7w/UfP8608LinjOZGIP4H1FTvNyf4Z/eH5VXK+ebRg9Pq5bnLusevM9HpZcSlb3Mt/CuOLJZX7r/gfT+lS9c5qxcD43tHKfJWP5H+tXOzds77VV/Xs/8A04dVod33q+ngslKUr0hWilKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUAJrgntR51OMlOHhb+7RHcbSuPteajp47+Frx7YeaDh4BhYjaXEA5iDqsWzHyLe6P4vCuGxRliFUXLEAAbkk2AHmTU1UO7NJM+Xqw8K47GscULwdrlIuuVDms07C2l73lH8p8SKg58K6MVZGDDoR5XB9La1KcK4scMrp2V37/euAVuFW/uk3WxANwPrH8amfM1NmDiqZZAMLcO8zx/VqyoGVF7oYEd0oCbbbVt4ji+DjfvYLQjNlaNUtcDuagE2Ivm13I1FrYeF8eYJHAMO7OFyaSZcwTUi2S6+6GLAhgRcEa1qYfijRysZYCzZIosrb3jRUIN1OjFSSot61gHn+3FEuEkRT/dmDe7Gpa0mcm0YAF9dOldT5sj+kdqsT5jjcJH2GXIe07FpXZbvoAVnRr6GytbUVx/imL7eQyCPLcLoNvu30A3ItVu5B54GGCwYpS0CkmOTLmaEm4NupQkkaajUC97DEl3RsR2C4jAGwc0kkySYRVUQpHmEuR2YNG+YBQ97NcG+tr1ePZZwEGCSaeFLSyCWNWjRhbKcrq1ySLOwAIFu94mrhgkwWJIniEMpuhDrlYgx3ybagrmbQ7XNb2KxMUKZpHSNAN2IRQPjpUTlnkZSPeGw6RIqIqoiABVGiqo2A8AK4fBN/aHHEdNUbEowP8A8cNjm9Csd/jUz7QPaKsqNhsGTka4km1GYdUS+tj1bw23vU37HuVTBG2OmXK0i2jB0Kx7lz4ZrD4Dzovci2x1fItXN0usa+pP4AfrVZadAwUsoY6hbi5Gutvgfka3ONcQDu8p90DwJ7o8hqar2PghmOYz5LhQVzBSbZwoYGxGrNofAbV4DUuOq1M7Hnd6JpZ6ckehpTqqUe5KDFJfKHW43Fxcb7/yt8jWUGqyOHYO6jt11ytY5NQh+0fWTY66jwrd4c0UAmZpoyAb+8CQAWvm63uSLa7W8qhs0kFHMG8+MPmSRseeePqdC5d4pm+qc94bHxHh6ip6udxuVIYGxBuDV64ZjBLGHG/UeB616LYuvd0ODN+8unqv6KvXafclvx6M2qUpV8cApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQCvE0oVSzGyqCSTsANSa91WfaCs8mEbDYdc0uJYRDoFU6yMx6KEBF/MbmwrKBwPmnjTYzFTYhtnbuD7qDRB8tT5k184Jw3FO8csGHllyOrgrGzKSrAgEjS1x412HgXIfD+HxibFFJZBu8g7gPhGnX11PpWzjfaJEvdhhZwNiSEHwFifyrrgpz5Vxyc9lsIfEygk8WQZjw9+muSQmwULY5W12Bvb5VDz83YlCyNEqnv91g4Zc29gTcV0uP2ktfvYcW8pDf8AFak141w7iKiGeNcx0CygXv8AsONj6EGsyqtgsyjyNYaiqTwpHF8bzTLIyNkQGMyEe8ffVlOhJGmYm21/iD9i5tnAs1n0y3LPexCBjo25yAg7glrb1ZeffZo+FVsRhS0kA1ZDrJGPG/2189x571zutYtPoTFmTnScC2SO1kH2/sHf3tSR1N+u9618dzZNLE8LJGFcAaZhsQQfe1Og3v18a3eSORp+INmv2cCmzSEXueqoPtHz2HntXbeXuTsFgwOxhXON5H70h/iO3oLCtZTUTKR+d8LwLFv3o8NO3gyxP+BAqUwfIvEpmFsLIP2pbIB6lzf5Cv0lalqj4voZ3TmnKPstiw5E+MdZXXUIP8JT4tfVyPOw8jVg47xkOCiHuDc+Nv0qd4rw0TLbMQRtrp8R1qn43BtGSjj+hHiDXmtu6rUxjupYg+r/AI9P5LLQVVt5b5+CJmxkEkcilwy5WzAa93Y6fhbzqImwuHuSmdSGBNkvYNZCo2AuCoG4002NS2H4NCgYKpsylT3mOjG5G+mte4+FRA3AN9d2Y7sHO56sqn4VRVaiqrO5KX7FlKEpdUiLfAYVT2b51yge8e7Y20Hj7vr+Fe3w2Da57QAkZbhvvCxANuqm3oQdN6ksXwyKRszA3FtQxG22xrXTgMI6HQqVGY2TKqqAovt3R+HhW8dXBpOU5J+hq6n2SNocShJA7RSSbAX3N7aVY+WcXkkyHZ/+YbfP+lVXB8FhjKMF7yDQ6j1NtutSaSFSCNwb/KoK7q6L42VN8uuf94N51ysrcZnRKViw0odFYbMAfnWWvoEWpLKPONYFKUrIFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBWhxviaYaFpn2XYdWJ2UeprfrmftQ4gWmjgB7sa5z+823yA/1VPp6uLYokGpt4VbkRSJieJzkk6Dc65I16ADx/E2qQ4zh8Hg1VY8ks4YZhIO0uLG4IHdQ6g+Nbs830Dh8YTSWa2vUFhdm/hFgPhUXy3y2kkZxOJZhGScqi+Z9bEm2p1voNTVjxE+beILkku5XbjzupZm+bb7Ezy5iMNjc6Ng41KAElVXLroLEAMDvp5b1pcyck5VMmGuQNTGdTbxU7n0Ov5VPcsYCLDK0YlR3kdiLHUqPdX1A19Say8W5ngw8qwtmLkrew0UNsxJt+F65VdNWvhZx4OnhQdX4uE/JB8h80sSuFnbMG0jc6n9xid79Pl4VX+YfZmW4lGkIK4afM7EbRBbdoo8L3GX97wWsvOvD+wxRKaBwJFt0a5vb+IX+NdR4Dju3w8UvV1BPrs34g1nVRSxbDpL7jSTeXVPqjPgcHHDGkUahUQBVUbACtilQHEOc8FDIYnm7ymzWVmCnwYqCBXAd5P0qN4jx7DQxLNJKoje2Qi7Z7i4yhbk/CtOHnHBNHJL21liy5wVcMuYgLdSL2uQL2oCerS4rgRKhXqNVPgaiIee+Huyos92YhQMkmpJsB7viaslaWVxsg4SXJm0ZOLyjnTqQSDoRoa+AVK8ywZZiR9sA/HY/lWPhuH7ksvVAQvkbb/L868C9FL2mVC7Z+i5/Y9Ar1wlPz9zYwXA7i8ht+yP1Nb44ND90/zN/WsPESIlDZpTc2tnt+lJZFEQlzSkG2mevRV06SnMHWm4rLzz5een2K2U7p4lvPnyWDDjOBaXjJ/dP6GoQrbQ71MJiw6vlaUFVvq969cxYa1pAPI/of0+VVut0lNtbv06wl1XbH8YOqi6cJKuzuS3LUt4APukj9R+deuZsZJDhMTNELyRxSOtwWF1UkEgam29hvatLlF+7IPBgfmP8AarBXo9mz39LBvx9uRWamO7bJFIwkwhxWFRMRjJO2Ju8hE0GIBiL50731NrA3QBdxY5gRg5baQvFHiJcQzYqGT66PFLJhpyApMsWUh8OQLlciqovYkmxq3cP4HhYHaSHDwxO/vNHGiM2t9SouddaYLguGhkeWLDwxySXzukaqzXNzmIFzrr613kBEcn4DK07mXEOVmliAknllUKrDL3XYi+nvb1641mmxkeFaaSGIwtIBG5jkmcMFIDr3gI1sSFIJ7QdBY2CCBUvlULmYsbC12O7HzNYOJ8LgxCZJ4Y5UvfLIiuL+NmG9YBVZ8Ux+jYUY12ikxM0TTiyyHIpZcKJRoXuGXtFsbRlfeua0eOTTQrjMLh8VKQi4MpIzGWSCSWcIULtq4KhWysSbE30YCru/CoGh+jmGIw2C9kUXs7DYZLWsPSvGG4Jho4uwSCJYrhuzVFCZgQwbKBa4YA38QKyCi8Z4rxG7vNfD5cFjgqI3vyxRoTiQwPuZj3ARcAEnesqviY4J5EOMSLsoNcRLmcymRcxiJZnVchsbkDVbDer5i8BFL/iRo/ddO8obuuAHXXowABHW1fcVgopIzFIivGRYoygqR4EHQjSmQQHP0RMETLJNGfpOFS8UrxErLPFG4OQi/dY2vte41qH5l5ieHGx5Gn7DBhBPlR3jbtrBu2kAIUwxZZe8RfPVk/8ASHD8nZ/QsNkzZsvYx5cxABa1rXsAL+Vb6cMhCSRiKMJLfOuUZXuoQ5hazXRQuvQAVgFB43x7EwNxLNIxgaYQxOL5oJhDh2VbjZJM7WOgDC326l3HbHGzS42XDnDSOoCOESBFUFZJEOkucHtPrLizAAC1Wc8MhyunZR5JCC65RZiAqgsLakBEGvRR4Vix3AsLNIssuHhkkS2V3jRmWxuLEi4sdayCqKZpsc5tipEQYVrxYhsPEuZczFoTICQdypB00q+VF4zl7CSyiaTDQPKMtpGjRnGX3bMRcW6VKVgClKUArjvPxP06f+D/AJFrsVcl9o0Vsax+8iH8Cv8A0137O/5f0ODaC/C/UkPaEC0WFkX3LN/qVCv4A17biZGBw/YrdxDIA4BLRumUEDTQtXnlzEx4zCnAymzqO4ethqpHiV2t4fGohJMZw2Qi1lO9xmifwN+h+RqZQ5cN9Yv6kEp4fEXRr6FgxnEJcz3jzIpxd4wpCyZAhQtbckk61A88yiXFKqDvCONDb7xucvwzAVnxPPmJkGRERGOl1uzfwg/0NbPLPATGTjcX3FTvgP7xb77db32G5NvihHhe9NYfZeTEpcX3IvK7vwefaSw7WBeoja/xNh/ymrX7PGvgY/JpB/rauZ8c4kcRO8p0BNlHgo0A/X1Jq7+y7HgxywE6q2cejAA/Ij8a21FTjpUn1RnT2qWpbXcu818rZd7G3rbSud8nTZeGShFhaYSSDELM2UWuc2cjX3f1ro9QmO5SwU0vbSQKXvcm7AMfFlBAb4iqgtik4ZosRhuHmORcJOskv0dcryRkhu8pLXtc23PW1qm+XsVKOIPBi4YDiDDm7aK/eQMBlcHzAPTYeNWCblrCPF2DQIYwxYLqLMxJJUg3Xc7V74Py/hsLm7CIIW3a7Mx8izEm3lQFe5KQfTeK6DSdbaf8SrpWpg+GRRPLJGgVpTmc3PeIvqbnzNbdAVnm9dYz5MPyrHgT/dJP46lOP4cSwkqQShJ0120Yfn8qg+Czr3om919vXa3xFeavXC2i3LpOOE/VrH3RZ1vf0yS/Kza43LmXswjlhazBTbz19KyJivqsqI6lco1X520N/lW4MEPvyfztT6EPvyfzmu72W/iSn5WO3Qg41e6o+OZHGVikua/ueFuo/ZFbXHSOwb+H8xWDieBNlt2jrrmGYk+RANRWLnbIIjp3sxHh0C1w6m+VELK7E+ccJ/75/syeqCslGUX3JjlBdJT07o/P+tVfm6SdZ8dOhfLhlifOMZNF2YWMO+XDgdlMSAdHIDXtV54DhDHEAd27x+Ow+Vq+4rgOEkkE0mGgeUWtI0SNIMvu2Yi4t010q42bU6tNCMuuPvzOPUzU7ZNFR4sgGJ4k6yzArw9ZUXt5cqu4xYZhHnyqbRx9NCLixJqd4xiyIMKVcgmfCBiG1IZ1BBsdj571IngOE7Rpvo0HauCGk7JM7BhZgzWuwI0IJ1FYY+V8AqPGuDwoSTLnQQRhXy3K5lC2axJtfa9dxARvOGHR5MB9bKobEZG7OeWIMpimchhG4B7yJqfTqb1jG8XxMXaK8kjRT8SRIXGa8TJjYw+HYjXI8SsR00dTuoq8tyvgCqKcFhSsZJRewishJBYqMtluQDp4VvnARFSpjQqX7QrlWxfNnz2t72cBs29xfegOecSx/wBXicVLLje2inxCWw8oVcKsbsILwPKiS50CPZlcvn00ygX3HSt9GkYOIn7FiHZdI2yE5mW5906kX6V9m4Th3lWd4ImmT3ZTGpkX91yLjc7Gt2sA5thuISYeHEBDMJzhO2DfSWx0JAYK2ITP31YBswSyq4GgOU2lY0jgnwRw2KlmOJch0ed8QssXZszTgMxEeVghzJlXvZbd4WtGA4VBDm7GGKLOczdmipmPi2UC58zXnAcHw0LO8MEMTSe+0caIza37xUAnUk6+NZBS/Z/wlp8HC+IGJ+tw8RMh4hiWLk5WLBQ47IkqNuhI2Jv7wWHaDhsWMSScvGY55c888uaNGYTizuf/AGWkOUC2ZVNtBV6w+HSNVRFVEUAKqgKqgbAAaADwFEwyBOzCKEtbIAAtjuLbW8qwCj8D5kmx2IhiKmMI8mKulwJMKVtgyxvu5luR4wNoAa8cB4/K+MkkYzfR8YJFgLC0SmEfUmI9e2jE0hP7K1eUwUQJIjQEoqEhRcoubKh090ZmsNhmPjXz6DFlROzTLHlyLlGVMosuUWsthoLbVkHI+HY2YYGZkkxSMvCWmlaXEvIZZJIkaOeAM7FArCUFhlsSBY6W6LynhDGsgMciXK+/i5MXfQ7GQnJ6DepJ+EYcqqGCIqiNEqmNCFjYANGotYIQACo0IApwzg+Gw4YYeCGENYsIo0jDW2vlAvuaA3aUpWAK517VML34JbbhkJ9CCPzaui1XefOH9rg3sO9HaQfw+9/pJro0s9y2LOfVQ36mjkSOQQQSCDcEGxB8QelWnh/PMyjLKiyjx91vjYEH5VVKl8BLh+ztINQF+zqbSOTYgi5KyAeWTyFXl8ISXvRyUdM5xfuvBPNzyi6x4VVbxLD/AKV1qucY43NiTeVtBsg0UfDqfM3rcTF4MWOTUCwupI1Y7694hTv4gfDHI+FcSFVykK5F7i5yd2wze9n8OnSoa4Qg8qD+ZLOc5rDkiFqQ4FxRsNOky620YfeU7j/vqBWyuLwzKodLMFsSq/asO9oR1zXHmttqjuIPGXJiXKlhbe+wuTcnrep87+YyRD8HvRZ3Hh+NSaNZI2DKwuD+h8D5VsVxXl3mKbCNdO8h95DsfMfdPnXXODcSGIiWQI6X6OLH1HiPOqTU6WVL9C702qjcsdzepSsOIxSIMzuqjxYgD8a5TrSb6GaoDnDmFcJCSCDKwIjXz+8fIVF8e9oMEQKwfXP47Rjzv9r4fOuZcR4hJPI0srFmbr0A6ADoB4VyXamMViPUvdm7Fstkp3LEfD6v+i2+z/mjsnME7dyRiysfsux1B8mOvr61auM8FIJkiFwdSo3HmPEVx+rby1zzLhwI5QZYxtr31HkT7w8j86rrIVaivh2/o+6LXaGzLFZx9N17x8/ItmC42yjK4zAdftfHxre/t2Lwf5f71gh43w3E6mRAx+/9W342v+NbP9mYPftBb/iC1YhVtCpbtdkZL16nn7IVb34lcovwaGM44zd2Nct+u7fAVs8G4MbiSUWtqFO/q1eJuP8ADsNch0Zh0T6xvS42+dU7jnNs+NcYeEGNJGC2BuzXNu8RsPIViOlbsVmqnvyXSK6HVRpbrY7tUNyPeT8HVcLiFkUOhup2I2OtrjyrLWDBYYRxpGuyKFHoBas9XqKOWM8hUZxriLQdmwUuGYrlG5OUsCD5BWqTpWTBU4+YJ2FwmnaAg2UAp9FGI7L3swbpmtYVm4jxmaNsIpK5pgWZe7/mQDKLsGbKkje6CSQDbpVmr5agKtDzAzdk3aR5CI1YLlzmRhHmUAnUAsbgd4XXQ61pjmecLHnKrnucwCgFRLDHu7BQwLNcE7FD5Vda+1kFVxPHGUuO2jOWzEgxWyWNgCWAEhJU2ewIzZTpp645x6WIyFQMnZoUJU3DlZWYProCqi17WKkE94VaKVgFSl5gIZwJ1sIBICTAbktMGvlbXKEB7umhuazQcbYsA0qFWEmQoEJIQyntWBNwCqCzC6k32uKs9KAwYEuY07S2fKM1tr21tWelKAUpSgFKUoBXx1BBB1B0NfaUBxHmPhZw2Iki+ze6HxU6r8tvhXrhWJVUZTEzh2FyBcd2xUAW1PvXHga6Fz/wH6RD2iC8sVyPFl+0vr1H+9c5wnE8iBQtyDIRe1u+uXXS+ngDrV7Vbxqlyy11KK6rhW+nY2VxsQIvhyb2IGRBca7WHU97TwttX2Di8K6LF9lVvlTMctyxPrZeulqxT8bLTCQqQovZQRfvKFa5K63AH+29Z244gJKxjVVBIIBDd7Oblbk2a1z4Vs63/wBf3NFNef2MOJxmHeNu4FYsdAqglTIGBBAsLICu+t6jJ5czMx6kn08ql5OOob2gUA307vUWG69KkuT8AuKxplKWjjs5XcZrAKDp4gt8KypcKLlJdPUxucWSimTHKfK0cMf0rF2BAzBW92Mfea/2vy9ajeYvaI7EphRkX/MYXY/uqdF+Nz6Vi9pfHi8v0VD3I7Z/2n3sfJdPj6V84Jyukaxy4mN5Hk9yBbbAXJe5A26E9eteX1WptvsaT/U9/s3Zum0dEbtQst/DHz6v++SRVp+K4iUktNKx/fb8hoK03ck94knzJJ/Guxw40oAqYKZQOgEIH4SVrcUeOVD2+BmKgEliIrqBuQVkzbeFcz0zf5iwr21GLwqUl6NZOSXoKsPNfLJw1pIyWhfYndSdQrePka15uIxFTlDA6W7iixvdVvfYC3n6VzcJptS5FzHWxshGdS3k/wBvmfMFicKIlWRLvqCQNwZMxNx1CgC/gTXrt8GAQEOubU5if2QPD+m+tYY8bGWcuCQ0hawVTmU2yqddLW6eNZo8ThD3THbRrMQd7ki4zbWsLf8AmpE+XY5Z1tSban55PkYMeuHMeaMANmAsSb2s2bQk6e7qfOorKPCrAMfgye9E1hsLeQ/a8RWu2Jw1j9UblCALWs563zbeAtpWsop88onpunBbrhJ/MiKu3sw4R2k7Yhh3YtF83I/RT+IqoYLCPLIkSC7ubAf99Otd04DwtcNAkK/ZGp+8x95vnUmlr3pbz6I4tu61U08KPxS+3ckKUpVoeIFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFcw585ZMTHERD6pjdgPsMev7pPyNdPrxLGGBVgCCLEHUEHcGpqL5Uy3kQ30RtjhnAbUq2838othyZYQWh6jdo/XxXz6dfGqlXoarY2R3olBZVKuW7ICumezOILhZZOpkPyVRb8zXM66d7NnDYSSPqHYfzKLfrXJtDPB5HTs/HHWSkcp4b6TjlZ9RmaZr9bG4H8xWuh8dD54uzYK+WbKTsDlW1/KqN7Pm7PGmNtCUdP4lINv9Jq78xKpaMMSFyTXIFz7o2HX0ry2nX4b+Z77a8n7XGPZR5fRmgYJwi2mXMSxJM7a+7a3eG2unTSs2HWfsps0iMnZvezGQ3ynS5Y5fGtbFpDYZpHU53uMhQ3slxlBFtLfOvuESEJKVnLHs5LIXK3OQ65c5zaX6flUxxN5j/XqTc2CWbDdk2zxgehyix+Bsa5Pw/iIiDRsmYZmvr17ulvVa7DhXAiUnYICfQKL1w/EyZndh9pmPzJP61Bq3u7rXUtNhQ4vFrl8OU/15kv/AGrBYHsRmDMbALYXFl1te1yT6gV5TjEY3gUnTWy7AAeHr86hr18rk4si/wDYKfX6sml4vFYDsFv3bmy62IzHa2ouK1uKY5ZcpCZWuSTYXN+mg1rQRSSAASToANST0AHU103kjkvssuIxAHabpGdcn7TeLeXT8t61O14Ry6uzTaFcR/F2Weptcgcr9gvbyr9c40B+wp6ep6/KriBX2lWcIKCwjxGp1E9RY7J9X/sClKVuQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUB8Iqkcy8hq95MNZG3MZ0Q/u/dPlt6VeKVJVbOt5iyO2qFixJHBcZg5ImySoyMOjC3xHiPMVZvZ1xQRYgxMbLMAB++Pd+dyPlXSsfw6KZckqK48xt5g7g+lU/ifs8W+bDylDuFbUA9LMNR+NWXtldsHCzln6Fb7HZVNTr5kFz3w18Li1xcWiuwcHosg3B8jv8TVii4kuMSKWNO0y51lizBXXOtupFxcb3qawmEkmgMGNjUm1iwIKv4MOqn5a7VQ+K8n4vCSdrhWZ1GxT/ABAPBl+0PT5V5+yEqpNrmvQ9npr6tbVGFr3bI8k30a8MtRiNrfQ5dyf8ZNza5J7XXYb+FeXifK4jwkgZ0ZbtMhAuLXN5D+AvVQj58xkfdkWMkfeVlb42I/KtXH864uUZQ6xg/wCWLH+Ykn5WrR6iC8/QnhsnVt4xHHneePuWPnXj6xQ/RI2BkZQrkbKtrEep/L4VzqtvD8OmkPcikcnqEY/jap3h/IWNk95ViHi5F/kt/wBK5pudzzgu9MtLs+rdlNZ7vu38irVJ8F4FPimyxJcdXOiL6n9BrXReD+zzDR2aUmZvA91P5Rv8SauEMKqAqgKBsAAAPgKlr0b/ADldq/8A6KCW7p1l+X0+hXOV+TocJZz9ZN98jQeIQdPXerNSld8YqKwjy119l03Ox5YpSlbEQpSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKWpSgMUuHRveVW9QD+dfEwkY2RB6KBSlYwjO8/JlApalKyYPtKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgP/Z" alt="TallyPrime GST compliance dashboard showing filing status and analytics" class="img-fluid rounded-3 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light" id="features">
+        <div class="container py-5">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-6 fw-bold mb-3">Effortless GST Compliance Features</h2>
+                    <p class="lead mb-4">In addition, you can effortlessly manage your TDS and TCS needs for your business.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- e-Invoice & e-Way Bill -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div class="card-body p-0">
+                            <h3 class="h4 fw-bold mb-3">e-Invoice & e-Way Bill</h3>
+                            <p class="card-text">Generate GST-compliant e-invoices with IRN and QR codes, and create e-way bills directly from TallyPrime.</p>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Bulk generation</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Auto distance calculation</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Real-time validation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Auto-GST Reconciliation & IMS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div class="card-body p-0">
+                            <h3 class="h4 fw-bold mb-3">Auto-GST Reconciliation & IMS</h3>
+                            <p class="card-text">Automatically match your purchase and sales data with GST returns for 100% accuracy.</p>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Smart matching</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Discrepancy alerts</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Integrated management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TCS & TDS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <div class="card-body p-0">
+                            <h3 class="h4 fw-bold mb-3">TCS & TDS</h3>
+                            <p class="card-text">Comprehensive TDS and TCS management with automatic calculation and filing.</p>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Auto deduction</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Quarterly returns</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Challan generation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Direct Returns Upload & Filing -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <div class="card-body p-0">
+                            <h3 class="h4 fw-bold mb-3">Direct Returns Upload & Filing</h3>
+                            <p class="card-text">File GSTR-1, GSTR-3B and other returns directly from TallyPrime to GST portal.</p>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>One-click filing</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Digital signature</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Status tracking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-5 bg-white" id="how-it-works">
+        <div class="container py-5">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-6 fw-bold mb-3">How TallyPrime Simplifies GST Compliance</h2>
+                    <p class="lead mb-4">Three simple steps to stay compliant with minimal effort</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card border-0 bg-transparent text-center">
+                        <div class="card-body">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-4 d-inline-flex mb-4">
+                                <span class="display-5 fw-bold">1</span>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3">Record Transactions</h3>
+                            <p class="mb-0">Enter your business transactions as you normally would in TallyPrime. The system automatically captures all GST-relevant data.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card border-0 bg-transparent text-center">
+                        <div class="card-body">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-4 d-inline-flex mb-4">
+                                <span class="display-5 fw-bold">2</span>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3">Review & Validate</h3>
+                            <p class="mb-0">Use TallyPrime's built-in validation tools to check for errors or discrepancies before filing.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card border-0 bg-transparent text-center">
+                        <div class="card-body">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-4 d-inline-flex mb-4">
+                                <span class="display-5 fw-bold">3</span>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3">File Directly</h3>
+                            <p class="mb-0">With one click, file your returns directly to the GST portal without leaving TallyPrime.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <div class="ratio ratio-16x9">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="TallyPrime GST Compliance Demo" allowfullscreen class="rounded-3 shadow"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <p class="h5 mb-0">Reduction in filing errors</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">80%</div>
+                        <p class="h5 mb-0">Faster reconciliation</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <p class="h5 mb-0">Compliance assurance</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">50%</div>
+                        <p class="h5 mb-0">Time saved monthly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 bg-light" id="testimonials">
+        <div class="container py-5">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-6 fw-bold mb-3">Trusted by Businesses Worldwide</h2>
+                    <p class="lead mb-4">Hear from our satisfied customers who transformed their GST compliance with TallyPrime.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card p-4 h-100">
+                        <div class="mb-3">
+                            <i class="fas fa-quote-left text-primary"></i>
+                        </div>
+                        <p class="mb-4">TallyPrime's auto-GST reconciliation saved us 20 hours per month in manual work. The accuracy is phenomenal.</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://placehold.co/60x60" alt="Portrait of Rajesh Mehta, CFO of ABC Traders" class="rounded-circle me-3">
+                            <div>
+                                <h5 class="mb-0 fw-bold">Rajesh Mehta</h5>
+                                <p class="mb-0 text-muted">CFO, ABC Traders</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card p-4 h-100">
+                        <div class="mb-3">
+                            <i class="fas fa-quote-left text-primary"></i>
+                        </div>
+                        <p class="mb-4">The e-invoicing feature is a game-changer. We generate 200+ invoices daily with zero errors since switching to TallyPrime.</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://placehold.co/60x60" alt="Portrait of Priya Sharma, Owner of XYZ Retail" class="rounded-circle me-3">
+                            <div>
+                                <h5 class="mb-0 fw-bold">Priya Sharma</h5>
+                                <p class="mb-0 text-muted">Owner, XYZ Retail</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card p-4 h-100">
+                        <div class="mb-3">
+                            <i class="fas fa-quote-left text-primary"></i>
+                        </div>
+                        <p class="mb-4">Direct filing from TallyPrime eliminated our dependency on third-party consultants. We now file returns in minutes.</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://placehold.co/60x60" alt="Portrait of Arun Patel, Operations Manager at DEF Manufacturers" class="rounded-circle me-3">
+                            <div>
+                                <h5 class="mb-0 fw-bold">Arun Patel</h5>
+                                <p class="mb-0 text-muted">Operations, DEF Manufacturers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-white" id="faq">
+        <div class="container py-5">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-6 fw-bold mb-3">Frequently Asked Questions</h2>
+                    <p class="lead mb-4">Everything you need to know about GST compliance with TallyPrime</p>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <!-- FAQ Item 1 -->
+                        <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button collapsed py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    How does TallyPrime ensure GST compliance?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    TallyPrime has built-in validation checks that automatically verify your transactions against GST rules. It prevents common errors, detects discrepancies, and provides correction tools before filing. The system stays updated with the latest GST regulations.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 2 -->
+                        <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    Can I file GSTR-1 and GSTR-3B directly from TallyPrime?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, TallyPrime allows direct filing of GSTR-1 and GSTR-3B to the GST portal. You can generate the returns, review them, and file with digital signature without leaving the software.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 3 -->
+                        <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    How does the auto-GST reconciliation work?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    TallyPrime automatically matches your purchase records with supplier GSTR-2A data and sales records with customer GSTR-1 data. It identifies mismatches, missing invoices, and discrepancies, helping you correct them before filing.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 4 -->
+                        <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                    Does TallyPrime support e-invoicing?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely. TallyPrime supports e-invoicing as per GSTN standards. You can generate IRN (Invoice Reference Number), QR codes, and e-invoices directly from your sales invoices. It also supports bulk generation and real-time validation.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white" id="cta">
+        <div class="container py-5">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold mb-4">Ready to Simplify Your GST Compliance?</h2>
+                    <p class="lead mb-5">Join millions of businesses who trust TallyPrime for accurate, effortless GST compliance.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#" class="btn btn-light btn-lg px-4 py-3 fw-medium">Start Free Trial</a>
+                        <a href="#" class="btn btn-outline-light btn-lg px-4 py-3">Request Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container pt-5">
+            <div class="row g-4">
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-4">TallyPrime</h5>
+                    <p>The complete business management solution for accounting, inventory, banking, and compliance.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-4">Products</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">TallyPrime</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">TallyPrime Server</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Tally on Cloud</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Developer Platform</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-4">Resources</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Documentation</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Blog</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Webinars</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Tutorials</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-4">Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Careers</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Partners</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">© 2023 Tally Solutions. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">
+                        <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                        <a href="#" class="text-white text-decoration-none">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Animation for feature cards
+        const animateOnScroll = () => {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                const cardPosition = card.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (cardPosition < screenPosition) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        // Set initial state
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+        // Trigger once on page load
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
